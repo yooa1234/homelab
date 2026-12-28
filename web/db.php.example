@@ -1,0 +1,10 @@
+<?php
+$db = new mysqli('localhost', 'homelab', 'CHANGE_ME', 'homelab');
+if ($db->connect_error) {
+    die('DB 연결 실패');
+}
+$db->set_charset('utf8mb4');
+$result = $db->query('SELECT id, content FROM memo');
+while ($row = $result->fetch_assoc()) {
+    echo $row['id'] . ': ' . htmlspecialchars($row['content']) . '<br>';
+}
